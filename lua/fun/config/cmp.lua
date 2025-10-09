@@ -1,5 +1,28 @@
 local cmp = require('cmp')
+
+-- helper to truncate a string with ellipsis if too long
+local function truncate(str, max_len)
+  if not str then return "" end
+  if #str > max_len then
+    return vim.fn.strcharpart(str, 0, max_len - 1) .. "…"
+  else
+    return str
+  end
+end
+
 cmp.setup({
+  formatting = {
+    fields = { "abbr", "kind", "menu" }, -- or whatever order you prefer
+    format = function(entry, vim_item)
+      local max_abbr = 40
+      local max_menu = 20
+
+      vim_item.abbr = truncate(vim_item.abbr, max_abbr)
+      vim_item.menu = truncate(vim_item.menu, max_menu)
+
+      return vim_item
+    end,
+  },
   window = {
     completion = {
       border = 'single',

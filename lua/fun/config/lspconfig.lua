@@ -17,35 +17,89 @@ vim.api.nvim_create_autocmd("LspAttach", {
     vim.keymap.set('n', '<F2>', '<cmd>lua vim.lsp.buf.rename()<cr>', opts)
     vim.keymap.set('n', '<F4>', '<cmd>lua vim.lsp.buf.code_action()<cr>', opts)
     vim.keymap.set("n", "<leader>fm", function() vim.lsp.buf.format({}) end, opts)
-    vim.keymap.set("n", "K", function() vim.lsp.buf.hover() end, opts)
+    vim.keymap.set("n", "K", function() vim.lsp.buf.hover({ border = 'single', }) end, opts)
     vim.keymap.set("n", "gd", function() vim.lsp.buf.definition() end, opts)
     vim.keymap.set("n", "<leader>e", function() vim.diagnostic.open_float() end, opts)
   end
 })
 
-local opts = {}
+-- toggle inlay types
+vim.api.nvim_create_autocmd("LspAttach", {
+  callback = function(args)
+    local client = vim.lsp.get_client_by_id(args.data.client_id)
+    if client and client.server_capabilities.inlayHintProvider then
+      vim.keymap.set("n", "<leader>it", function()
+        local enabled = not vim.lsp.inlay_hint.is_enabled({ bufnr = 0 })
+        vim.lsp.inlay_hint.enable(enabled, { bufnr = 0 })
+      end, { desc = "toggle inlay types if available" })
+    end
+  end,
+})
+
+local capabilities = vim.lsp.protocol.make_client_capabilities()
 local ok, mod = pcall(require, "cmp_nvim_lsp")
 if ok then
-  table["capabilities"] = mod.default_capabilities()
+  capabilities = mod.default_capabilities()
 else
   print("failed to load cmp_nvim_lsp")
 end
 
 -- lua
-vim.lsp.config('lua_ls', opts)
+vim.lsp.config('lua_ls', {
+  capabilities = capabilities,
+  settings = {
+    Lua = {
+      runtime = {
+        version = "LuaJIT",
+      },
+      workspace = {
+        checkThirdParty = false,
+      },
+      hint = {
+        enable = true,
+        arrayIndex = "Auto",
+        await = true,
+        paramName = "All",
+        paramType = true,
+        setType = true,
+      },
+      diagnostics = {
+        globals = { "vim" },
+      },
+    },
+  }
+})
 vim.lsp.enable('lua_ls')
 
 -- rust
-vim.lsp.config('rust_analyzer', opts)
-vim.lsp.enable('rust_analyzer')
+-- switched to rustaceanvim
+-- vim.lsp.config('rust_analyzer', {
+--   capabilities = capabilities
+-- })
+-- vim.lsp.enable('rust_analyzer')
 
 -- gopls
-vim.lsp.config('gopls', opts)
+vim.lsp.config('gopls', {
+  settings = {
+    gopls = {
+      hints = {
+        assignVariableTypes = true,
+        compositeLiteralFields = true,
+        compositeLiteralTypes = true,
+        constantValues = true,
+        functionTypeParameters = true,
+        parameterNames = true,
+        rangeVariableTypes = true,
+      }
+    }
+  },
+  capabilities = capabilities
+})
 vim.lsp.enable('gopls')
 
 -- python
 vim.lsp.config('pylsp', {
-  capabilities = opts.capabilities or nil,
+  capabilities = capabilities,
   settings = {
     pylsp = {
       plugins = {
