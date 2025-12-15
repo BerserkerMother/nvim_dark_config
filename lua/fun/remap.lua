@@ -21,7 +21,7 @@ vim.api.nvim_create_autocmd("FileType", {
 
 -- TERMINAL ############################################################
 -- open term
-vim.keymap.set('n', '<leader>t', function()
+vim.keymap.set('n', '<leader>te', function()
   local height = math.floor(vim.o.lines * 0.25)
   vim.cmd.vnew()
   vim.env.CLEAR = true -- set CLEAN env var for termianl
@@ -33,7 +33,9 @@ end, { desc = "opens a mini terminal at the bottom" })
 -- get to insert mode right after terminal open
 vim.api.nvim_create_autocmd("TermOpen", {
   group = vim.api.nvim_create_augroup("open-term", { clear = true }),
-  callback = function()
+  callback = function(arg)
+    vim.keymap.set("t", "<C-w>k", [[<C-\><C-n><C-w>k]], { buffer = arg.buf })
+    vim.keymap.set("t", "<C-w>j", [[<C-\><C-n><C-w>j]], { buffer = arg.buf })
     vim.o.number = false
     vim.o.relativenumber = false
     vim.cmd.startinsert()

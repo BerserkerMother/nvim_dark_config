@@ -32,6 +32,13 @@ local conf = require("telescope.config").values
 local actions = require "telescope.actions"
 local action_state = require "telescope.actions.state"
 
+local function get_dirs(opts)
+  opts = opts or {}
+  local cwd = opts.cwd or vim.fn.getcwd()
+  return vim.fn.systemlist('fd . --type d --color never ' .. cwd)
+end
+
+
 local function dir_picker(opts)
   opts = opts or {}
   require("telescope.pickers").new({}, {
@@ -52,19 +59,16 @@ local function dir_picker(opts)
   }):find()
 end
 
-function get_dirs(opts)
-  opts = opts or {}
-  local cwd = opts.cwd or vim.fn.getcwd()
-  return vim.fn.systemlist('fd . --type d --color never ' .. cwd)
-end
-
 -- ########################################################### DIR PICKER
 
 local builtin = require('telescope.builtin')
 -- set picker keymaps
 vim.keymap.set('n', '<leader>ff', builtin.find_files, { desc = 'Telescope find files' })
-vim.keymap.set('n', '<leader>fc', function() builtin.find_files({ cwd = "~/.config/nvim" }) end,
+local pluging_path = vim.fn.stdpath("data") .. "/lazy"
+vim.keymap.set('n', '<leader>fp', function() builtin.find_files({ cwd = pluging_path }) end,
   { desc = 'Telescope find on config dir' })
+vim.keymap.set('n', '<leader>fc', function() builtin.find_files({ cwd = "~/.config/nvim" }) end,
+  { desc = 'Telescope find on plugin dir' })
 vim.keymap.set('n', '<leader>fw', builtin.live_grep, { desc = 'Telescope live grep' })
 vim.keymap.set('n', '<leader>fb', builtin.buffers, { desc = 'Telescope buffers' })
 vim.keymap.set('n', '<leader>fh', builtin.help_tags, { desc = 'Telescope help tags' })

@@ -32,14 +32,16 @@ vim.api.nvim_create_autocmd("LspAttach", {
         local enabled = not vim.lsp.inlay_hint.is_enabled({ bufnr = 0 })
         vim.lsp.inlay_hint.enable(enabled, { bufnr = 0 })
       end, { desc = "toggle inlay types if available" })
+    else
+      print("client doesn't support overlay")
     end
   end,
 })
 
 local capabilities = vim.lsp.protocol.make_client_capabilities()
-local ok, mod = pcall(require, "cmp_nvim_lsp")
+local ok, mod = pcall(require, "blink.cmp")
 if ok then
-  capabilities = mod.default_capabilities()
+  capabilities = mod.get_lsp_capabilities()
 else
   print("failed to load cmp_nvim_lsp")
 end
@@ -73,10 +75,32 @@ vim.lsp.enable('lua_ls')
 
 -- rust
 -- switched to rustaceanvim
--- vim.lsp.config('rust_analyzer', {
---   capabilities = capabilities
--- })
--- vim.lsp.enable('rust_analyzer')
+vim.lsp.config('rust_analyzer', {
+  capabilities = capabilities,
+  settings = {
+    ["rust-analyzer"] = {
+      -- checkOnSave = { enable = false },
+      --
+      -- cachePriming = { enable = false },
+
+      -- Reduce the number of syntax trees kept in memory (default ~128)
+      lru = { capacity = 48 }, -- tune: 32..128 (smaller = less RAM, slower responses)
+
+      -- Turn off proc-macro expansion (saves CPU/RAM but may hide macro-resolved info)
+      -- procMacro = { enable = false },
+
+      -- Ignore large dirs (relative to workspace root)
+      -- files = { excludeDirs = { "target", "node_modules", ".direnv", ".git" } },
+
+      -- Optional: put rust-analyzer build artifacts somewhere else to avoid lock contention
+      -- cargo = { targetDir = "./target/rust-analyzer-target" },
+
+      -- Optionally explicitly list the Cargo.toml(s) you actually want analyzed
+      -- linkedProjects = { "./crate-a/Cargo.toml" } -- useful in monorepos
+    }
+  }
+})
+vim.lsp.enable('rust_analyzer')
 
 -- gopls
 vim.lsp.config('gopls', {
@@ -112,3 +136,24 @@ vim.lsp.config('pylsp', {
   }
 })
 vim.lsp.enable('pylsp')
+
+vim.lsp.config('sqls', {
+  capabilities = capabilities
+})
+
+vim.lsp.enable("sqls")
+
+vim.lsp.config("jsonls", {
+  settings = {
+    json = {
+      validate = { enable = true },
+      format = { enable = true },
+    }
+  },
+  capabilities = capabilities
+})
+
+vim.lsp.enable("jsonls")
+
+-- vim.lsp.config("clangd", {})
+-- vim.lsp.enable("clangd")

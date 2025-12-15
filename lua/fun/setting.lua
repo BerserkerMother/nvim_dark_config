@@ -20,3 +20,9 @@ vim.o.signcolumn = "yes"
 vim.opt.undofile = true
 -- Set the directory where undo files will be stored
 vim.opt.undodir = os.getenv("HOME") .. "/.local/state/undodir"
+
+-- set diagnostic priority
+vim.diagnostic.config({
+  severity_sort = true,
+})
+

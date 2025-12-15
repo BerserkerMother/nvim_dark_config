@@ -12,7 +12,7 @@ end
 
 cmp.setup({
   formatting = {
-    fields = { "abbr", "kind", "menu" }, -- or whatever order you prefer
+    -- fields = { "abbr", "kind", "menu" }, -- or whatever order you prefer
     format = function(entry, vim_item)
       local max_abbr = 40
       local max_menu = 20
