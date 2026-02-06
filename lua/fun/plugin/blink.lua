@@ -35,6 +35,10 @@ return {
     },
 
     completion = {
+      list = {
+      -- Limit total items in the menu
+      max_items = 20, 
+      },
       documentation = {
         auto_show = true,
         auto_show_delay_ms = 0,
@@ -84,7 +88,15 @@ return {
     -- Default list of enabled providers defined so that you can extend it
     -- elsewhere in your config, without redefining it, due to `opts_extend`
     sources = {
-      default = { 'lsp', 'path', 'snippets', 'buffer' },
+      default = { 'lsp', 'path', --[[ 'snippets' ,]] 'buffer' },
+      providers = {
+        lsp = {
+          -- This is the "magic" for heavy LSPs
+          -- It filters items at the LSP level before they hit the Neovim UI
+          max_items = 20, 
+          score_offset = 100,
+        }
+      }
     },
 
     -- (Default) Rust fuzzy matcher for typo resistance and significantly better performance
@@ -92,7 +104,7 @@ return {
     -- when the Rust fuzzy matcher is not available, by using `implementation = "prefer_rust"`
     --
     -- See the fuzzy documentation for more information
-    fuzzy = { implementation = "prefer_rust_with_warning" }
+    fuzzy = { implementation = "rust" }
   },
   opts_extend = { "sources.default" }
 }

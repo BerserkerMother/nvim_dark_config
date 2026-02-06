@@ -1,6 +1,9 @@
 -- set leader
 vim.g.mapleader = ' '
 
+-- prev buffer remap
+vim.keymap.set("n", "<C-p>", "<C-6>", {noremap = true, silent = true})
+
 -- open oil
 vim.keymap.set("n", "<C-n>", "<CMD>Oil<CR>")
 

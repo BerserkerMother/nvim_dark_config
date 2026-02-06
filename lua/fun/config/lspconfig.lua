@@ -75,48 +75,26 @@ vim.lsp.enable('lua_ls')
 
 -- rust
 -- switched to rustaceanvim
-vim.lsp.config('rust_analyzer', {
-  capabilities = capabilities,
-  settings = {
-    ["rust-analyzer"] = {
-      -- checkOnSave = { enable = false },
-      --
-      -- cachePriming = { enable = false },
-
-      -- Reduce the number of syntax trees kept in memory (default ~128)
-      lru = { capacity = 48 }, -- tune: 32..128 (smaller = less RAM, slower responses)
-
-      -- Turn off proc-macro expansion (saves CPU/RAM but may hide macro-resolved info)
-      -- procMacro = { enable = false },
-
-      -- Ignore large dirs (relative to workspace root)
-      -- files = { excludeDirs = { "target", "node_modules", ".direnv", ".git" } },
-
-      -- Optional: put rust-analyzer build artifacts somewhere else to avoid lock contention
-      -- cargo = { targetDir = "./target/rust-analyzer-target" },
-
-      -- Optionally explicitly list the Cargo.toml(s) you actually want analyzed
-      -- linkedProjects = { "./crate-a/Cargo.toml" } -- useful in monorepos
-    }
-  }
-})
-vim.lsp.enable('rust_analyzer')
+-- vim.lsp.config('rust_analyzer', {
+--   capabilities = capabilities,
+-- })
+-- vim.lsp.enable('rust_analyzer')
 
 -- gopls
 vim.lsp.config('gopls', {
-  settings = {
-    gopls = {
-      hints = {
-        assignVariableTypes = true,
-        compositeLiteralFields = true,
-        compositeLiteralTypes = true,
-        constantValues = true,
-        functionTypeParameters = true,
-        parameterNames = true,
-        rangeVariableTypes = true,
-      }
-    }
-  },
+  -- settings = {
+  --   gopls = {
+  --     hints = {
+  --       assignVariableTypes = true,
+  --       compositeLiteralFields = true,
+  --       compositeLiteralTypes = true,
+  --       constantValues = true,
+  --       functionTypeParameters = true,
+  --       parameterNames = true,
+  --       rangeVariableTypes = true,
+  --     }
+  --   }
+  -- },
   capabilities = capabilities
 })
 vim.lsp.enable('gopls')

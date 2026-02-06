@@ -1,9 +1,9 @@
 return {
   'mrcjkb/rustaceanvim',
-  enabled = false,
-  config = function()
-    require("fun.config.rustacean")
-  end,
-  version = '^5',
+  enabled = true,
+  -- config = function()
+  --   require("fun.config.rustacean")
+  -- end,
+  version = '^7',
   lazy = false,
 }

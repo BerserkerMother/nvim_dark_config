@@ -9,8 +9,8 @@ return {
           Comment = { italic = false },
           LineNr = { fg = "#A9A9A9" },
           Visual = { bg = "#212329" }, -- TODO: find better visual color
-          ["@type.rust"] = { fg = "#59C2FF" },
-          ["@variable.member"] = { fg = "#9CD67E" },
+          -- ["@type.rust"] = { fg = "#59C2FF" },
+          ["@property"] = { fg = "#9CD67E" },
           -- DiagnosticError        = { fg = "#107178", bold = true },
           -- DiagnosticWarn             = { fg = "#FFCB6B", bold = true },
           -- DiagnosticInfo             = { fg = "#82AAFF", bold = true },
