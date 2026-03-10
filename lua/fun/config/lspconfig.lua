@@ -57,6 +57,7 @@ vim.lsp.config('lua_ls', {
       workspace = {
         checkThirdParty = false,
       },
+      telemetry = { enable = false },
       hint = {
         enable = true,
         arrayIndex = "Auto",

@@ -1,3 +1,13 @@
+-- Set the suggestion items to a high-contrast Cloud White
+vim.api.nvim_set_hl(0, 'BlinkCmpLabel', { fg = '#E0E0E0'})
+
+-- Keep the matches Orange (Orange and Cream is a classic, readable combo)
+vim.api.nvim_set_hl(0, 'BlinkCmpLabelMatch', { fg = '#FFA500'})
+
+-- Ensure the 'Kind' (method, variable, etc.) is a slightly different 
+-- shade so it doesn't clutter the main white text
+vim.api.nvim_set_hl(0, 'BlinkCmpKind', { fg = '#AAAAAA' })
+
 return {
   'saghen/blink.cmp',
   enabled = true,
@@ -66,13 +76,13 @@ return {
             --     return hl
             --   end,
             -- },
-            kind = {
-              -- (optional) use highlights from mini.icons
-              highlight = function(ctx)
-                local _, hl, _ = require('mini.icons').get('lsp', ctx.kind)
-                return hl
-              end,
-            }
+            -- kind = {
+            --   -- (optional) use highlights from mini.icons
+            --   highlight = function(ctx)
+            --     local _, hl, _ = require('mini.icons').get('lsp', ctx.kind)
+            --     return hl
+            --   end,
+            -- }
           }
         }
       },

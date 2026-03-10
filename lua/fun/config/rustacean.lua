@@ -14,5 +14,16 @@ end
 vim.g.rustaceanvim = {
   server = {
     on_attach = on_attach_no_semantic_tokens,
+    settings = {
+      ["rust-analyzer"] = {
+        -- This helps with responsiveness
+        lru = {
+          capacity = 1024, -- Increase cache size if you have RAM to spare
+        },
+        -- Reduce how often it re-checks everything
+        -- checkOnSave = false,
+      },
+    },
   }
 }
+
