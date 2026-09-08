@@ -46,7 +46,7 @@ vim.api.nvim_create_autocmd("TermOpen", {
 })
 
 -- escape terminal mode
-vim.keymap.set("t", "<esc><esc>", "<C-\\><C-N>")
+vim.keymap.set("t", "<C-<esc>>", "<C-\\><C-N>")
 -- ###################################################################
 
 -- delete to void

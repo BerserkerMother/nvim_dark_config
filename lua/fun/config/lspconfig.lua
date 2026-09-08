@@ -18,7 +18,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
     vim.keymap.set('n', '<F4>', '<cmd>lua vim.lsp.buf.code_action()<cr>', opts)
     vim.keymap.set("n", "<leader>fm", function() vim.lsp.buf.format({}) end, opts)
     vim.keymap.set("n", "K", function() vim.lsp.buf.hover({ border = 'single', }) end, opts)
-    vim.keymap.set("n", "gd", function() vim.lsp.buf.definition() end, opts)
+    vim.keymap.set("n", "gd", function() vim.lsp.buf.definition({}) end, otps)
     vim.keymap.set("n", "<leader>e", function() vim.diagnostic.open_float() end, opts)
   end
 })
@@ -116,11 +116,12 @@ vim.lsp.config('pylsp', {
 })
 vim.lsp.enable('pylsp')
 
-vim.lsp.config('sqls', {
-  capabilities = capabilities
-})
-
-vim.lsp.enable("sqls")
+if vim.fn.executable('sqls') == 1 then
+  vim.lsp.config('sqls', {
+    capabilities = capabilities
+  })
+  vim.lsp.enable("sqls")
+end
 
 vim.lsp.config("jsonls", {
   settings = {
@@ -134,5 +135,22 @@ vim.lsp.config("jsonls", {
 
 vim.lsp.enable("jsonls")
 
+if vim.fn.executable('bash-language-server') == 1 then
+  vim.lsp.config('bashls', {
+    capabilities = capabilities
+  })
+  vim.lsp.enable('bashls')
+end
+
+vim.lsp.config('cssls', {
+  capabilities = capabilities
+})
+
+vim.lsp.enable('cssls')
 -- vim.lsp.config("clangd", {})
 -- vim.lsp.enable("clangd")
+vim.lsp.config('vtsls', {
+  filetypes = { 'typescript', 'javascript', 'javascriptreact', 'typescriptreact', 'vue' },
+})
+
+vim.lsp.enable('vtsls')

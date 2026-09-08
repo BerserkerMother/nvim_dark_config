@@ -51,7 +51,7 @@ return {
       },
       documentation = {
         auto_show = true,
-        auto_show_delay_ms = 0,
+        auto_show_delay_ms = 300,
         window = {
           winhighlight = 'Normal:Normal,FloatBorder:FloatBorder,CursorLine:Visual,Search:None',
           border = "single"
@@ -103,9 +103,9 @@ return {
         lsp = {
           -- This is the "magic" for heavy LSPs
           -- It filters items at the LSP level before they hit the Neovim UI
-          max_items = 20, 
+          max_items = 20,
           score_offset = 100,
-        }
+        },
       }
     },
 

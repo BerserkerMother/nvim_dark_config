@@ -61,6 +61,66 @@ end
 
 -- ########################################################### DIR PICKER
 
+-- ########################################################### FUNCTION PICKER
+-- like builtin.treesitter with symbols = {function, method}, but dedupes nodes
+-- that some locals queries (e.g. Rust) capture as both function AND method
+local function ts_function_picker()
+  local bufnr = vim.api.nvim_get_current_buf()
+  local ts = vim.treesitter
+  local lang = ts.language.get_lang(vim.bo[bufnr].filetype)
+  if not (lang and pcall(ts.language.add, lang)) then
+    vim.notify("no treesitter parser for this buffer", vim.log.levels.WARN)
+    return
+  end
+  local query = ts.query.get(lang, "locals")
+  if not query then
+    vim.notify("no locals query for " .. lang, vim.log.levels.WARN)
+    return
+  end
+
+  local parser = assert(ts.get_parser(bufnr))
+  parser:parse()
+  local root = parser:trees()[1]:root()
+
+  local results, seen = {}, {}
+  for id, node in query:iter_captures(root, bufnr) do
+    local kind = query.captures[id]
+    if kind == "local.definition.function" or kind == "local.definition.method" then
+      local row, col = node:range()
+      local key = row .. ":" .. col
+      if not seen[key] then
+        seen[key] = true
+        table.insert(results, {
+          lnum = row + 1,
+          col = col + 1,
+          text = ts.get_node_text(node, bufnr),
+        })
+      end
+    end
+  end
+
+  require("telescope.pickers").new({}, {
+    prompt_title = "Functions",
+    finder = require("telescope.finders").new_table({
+      results = results,
+      entry_maker = function(item)
+        return {
+          value = item,
+          display = string.format("%4d  %s", item.lnum, item.text),
+          ordinal = item.text,
+          bufnr = bufnr,
+          filename = vim.api.nvim_buf_get_name(bufnr),
+          lnum = item.lnum,
+          col = item.col,
+        }
+      end,
+    }),
+    previewer = conf.qflist_previewer({}),
+    sorter = conf.generic_sorter({}),
+  }):find()
+end
+-- ########################################################### FUNCTION PICKER
+
 local builtin = require('telescope.builtin')
 -- set picker keymaps
 vim.keymap.set('n', '<leader>ff', builtin.find_files, { desc = 'Telescope find files' })
@@ -73,3 +133,4 @@ vim.keymap.set('n', '<leader>fw', builtin.live_grep, { desc = 'Telescope live gr
 vim.keymap.set('n', '<leader>fb', builtin.buffers, { desc = 'Telescope buffers' })
 vim.keymap.set('n', '<leader>fh', builtin.help_tags, { desc = 'Telescope help tags' })
 vim.keymap.set('n', '<leader>fd', function() dir_picker() end, { desc = 'Telescope dir picker' })
+vim.keymap.set('n', '<leader>fs', ts_function_picker, { desc = 'Telescope treesitter functions' })
